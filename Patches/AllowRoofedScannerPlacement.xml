@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+    <!--
+        Construction restriction only:
+        remove PlaceWorker_NotUnderRoof from the scanner Defs so their
+        blueprints can be placed under roofs. Keep all other placeWorkers.
+        OrbitalScanner is supplied by Odyssey; the XPath simply skips it
+        when that DLC/Def is not present.
+    -->
+    <Operation Class="PatchOperationRemove">
+        <xpath>/Defs/ThingDef[defName="GroundPenetratingScanner" or defName="LongRangeMineralScanner" or defName="OrbitalScanner"]/placeWorkers/li[text()="PlaceWorker_NotUnderRoof"]</xpath>
+        <success>Always</success>
+    </Operation>
+</Patch>

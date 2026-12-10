@@ -1,6 +1,6 @@
 # Roofed Scanning
 
-RimWorld 1.7 모드입니다. 스캐너 건물을 지붕 아래에서도 작동하게 합니다.
+RimWorld 1.7 모드입니다. 스캐너를 지붕 아래에 건설하고 작동할 수 있게 합니다.
 
 ## 지원 스캐너
 
@@ -10,7 +10,21 @@ RimWorld 1.7 모드입니다. 스캐너 건물을 지붕 아래에서도 작동�
 
 ## 작동 방식
 
-이 모드는 XML의 `canBeUsedUnderRoof` 설정을 변경하지 않습니다. Harmony로 `RoofUtility.IsAnyCellUnderRoof(Thing)`의 반환값을 후처리하며, 대상 Thing에 `CompScanner` 또는 Odyssey의 `CompOrbitalScanner` 컴포넌트가 있을 때만 결과를 `false`로 변경합니다.
+건설 가능 여부와 건설 후 작동 여부를 별도로 처리합니다.
+
+### 지붕 아래 건설: XML 패치
+
+`Patches/AllowRoofedScannerPlacement.xml`에서 아래 스캐너 Def의 `placeWorkers` 중 `PlaceWorker_NotUnderRoof` 항목만 제거합니다.
+
+- `GroundPenetratingScanner`
+- `LongRangeMineralScanner`
+- `OrbitalScanner` (Odyssey DLC가 있을 때)
+
+기존 `placeWorkers` 전체를 교체하지 않으므로 `PlaceWorker_PreventInteractionSpotOverlap` 등 다른 배치 검사는 그대로 유지됩니다.
+
+### 지붕 아래 작동: Harmony 패치
+
+XML의 `canBeUsedUnderRoof` 설정만으로는 스캐너의 실제 사용 검사를 우회하지 않습니다. Harmony로 `RoofUtility.IsAnyCellUnderRoof(Thing)`의 반환값을 후처리하며, 대상 Thing에 `CompScanner` 또는 Odyssey의 `CompOrbitalScanner` 컴포넌트가 있을 때만 결과를 `false`로 변경합니다.
 
 일반 스캐너는 `CompScanner.CanUseNow`에서 지붕 검사를 수행하고, Odyssey 궤도 스캐너는 별도의 `CompOrbitalScanner` 컴포넌트를 사용합니다. 두 종류를 모두 처리하되, 스캐너가 아닌 건물과 바닐라의 다른 지붕 검사에는 원래 반환값을 유지합니다. 다른 모드에서 `CompScanner`를 상속한 스캐너도 대상에 포함됩니다.
 
