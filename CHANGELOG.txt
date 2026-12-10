@@ -1,3 +1,6 @@
+v1.0.3
+- [빌드] SDK 버전을 10으로 고정 검사하지 않도록 변경. net10.0을 대상으로 빌드할 수 있는 SDK 사용
+
 v1.0.2
 - [수정] RoofUtility 지붕 검사 우회를 CompScanner가 있는 Thing에만 적용
 - [수정] .NET 10 및 RimWorld 1.7 빌드 참조/상대경로 정리

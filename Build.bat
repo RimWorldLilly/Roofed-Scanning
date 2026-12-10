@@ -4,14 +4,7 @@ cd /d "%~dp0"
 
 where dotnet >nul 2>&1
 if errorlevel 1 (
-    echo ERROR: .NET SDK 10 is required to build this mod.
-    set "BUILD_EXIT_CODE=1"
-    goto :finish
-)
-
-dotnet --list-sdks | findstr /R "^10\." >nul
-if errorlevel 1 (
-    echo ERROR: .NET SDK 10 was not found.
+    echo ERROR: A .NET SDK capable of targeting net10.0 is required.
     set "BUILD_EXIT_CODE=1"
     goto :finish
 )
@@ -38,7 +31,8 @@ if not exist "%HARMONY_PATH%" (
     goto :finish
 )
 
-rem Do not pass relative paths as MSBuild properties.
+rem The project resolves its own paths from MSBuildProjectDirectory.
+rem Do not pass Build.bat-relative paths as MSBuild properties.
 dotnet build "Source\RoofedScanning\RoofedScanning.csproj" --configuration Release --nologo
 set "BUILD_EXIT_CODE=%ERRORLEVEL%"
 
