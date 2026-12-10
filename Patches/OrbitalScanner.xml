@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+
+	<!-- Only run the following operations if the OrbitalScanner ThingDef exists, aka Odyssey DLC is loaded -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="OrbitalScanner"]</xpath>
+
+		<match Class="PatchOperationSequence">
+			<operations>
+
+				<li Class="PatchOperationReplace">
+					<xpath>/Defs/ThingDef[defName="OrbitalScanner"]/canBeUsedUnderRoof</xpath>
+					<value>
+						<canBeUsedUnderRoof>true</canBeUsedUnderRoof>
+					</value>
+				</li>
+
+				<li Class="PatchOperationReplace">
+					<xpath>/Defs/ThingDef[defName="OrbitalScanner"]/placeWorkers</xpath>
+					<value>
+						<placeWorkers>
+							<li>PlaceWorker_PreventInteractionSpotOverlap</li>
+						</placeWorkers>
+					</value>
+				</li>
+
+			</operations>
+		</match>
+
+	</Operation>
+
+</Patch>
