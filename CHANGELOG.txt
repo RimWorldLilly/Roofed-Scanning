@@ -1,3 +1,6 @@
+v1.0.5
+- [빌드] AssemblyInfo.cs가 없는 프로젝트 구조에 맞게 SDK 자동 AssemblyInfo 생성을 활성화
+
 v1.0.4
 - [수정] Odyssey 궤도 스캐너의 별도 CompOrbitalScanner 컴포넌트도 지붕 검사 우회 대상에 포함
 - [문서] 스캐너 컴포넌트별 실제 상속 구조 반영
