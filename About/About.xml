@@ -4,13 +4,13 @@
     <author>TheElm</author>
     <url>https://github.com/RimWorldLilly/Roofed-Scanning</url>
     <packageId>Kupie.IsJustDoingItLive.PlzDontHateMe.RoofedScanning</packageId>
-    <modVersion>1.0.3</modVersion>
+    <modVersion>1.0.4</modVersion>
     <supportedVersions>
         <li>1.7</li>
     </supportedVersions>
     <description>Allows scanner buildings to operate indoors and under roofs.
 
-    Uses a targeted Harmony postfix on RoofUtility.IsAnyCellUnderRoof. The vanilla result is overridden only for things that have a CompScanner component; roof checks for unrelated buildings and systems are unchanged.
+    Uses a targeted Harmony postfix on RoofUtility.IsAnyCellUnderRoof. The vanilla result is overridden only for Things with CompScanner or CompOrbitalScanner; roof checks for unrelated buildings and systems are unchanged.
 
     Supports the Long Range Mineral Scanner, Ground-Penetrating Scanner, and the Orbital Scanner when the Odyssey DLC is active.</description>
     <modDependencies>
