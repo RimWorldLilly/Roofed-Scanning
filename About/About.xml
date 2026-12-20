@@ -1,31 +1,45 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
-    <name>Roofed Scanning (1.7) edit by lilly</name>
-    <author>TheElm</author>
-    <url>https://github.com/RimWorldLilly/Roofed-Scanning</url>
-    <packageId>Kupie.IsJustDoingItLive.PlzDontHateMe.RoofedScanning</packageId>
-    <modVersion>1.1.8</modVersion>
-    <supportedVersions>
-        <li>1.7</li>
-    </supportedVersions>
-    <description>Allows supported scanners to be built and operated under roofs.
+  <name>Roofed Scanning (1.7)</name>
+  <author>TheElm</author>
+  <url>https://github.com/RimWorldLilly/Roofed-Scanning</url>
+  <packageId>Kupie.IsJustDoingItLive.PlzDontHateMe.RoofedScanning</packageId>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <description>RimWorld 1.7에서 지원 스캐너를 지붕 아래에 건설하고 작동할 수 있게 합니다. 지붕 아래 배치와 실제 작동 검사를 각각 처리하며, 구조물의 크기나 점유 면적은 변경하지 않습니다.
 
-    XML placement patch: removes only PlaceWorker_NotUnderRoof from the supported scanner Defs, preserving their other placement workers.
-    Harmony operation patch: overrides RoofUtility.IsAnyCellUnderRoof only for Things with CompScanner or CompOrbitalScanner; roof checks for unrelated buildings and systems are unchanged.
+[지원 스캐너]
+• 장거리 광물 스캐너(Long Range Mineral Scanner)
+• 지하 투과 스캐너(Ground-Penetrating Scanner)
+• 궤도 스캐너(Orbital Scanner, Odyssey DLC 필요)
 
-    Supports the Long Range Mineral Scanner, Ground-Penetrating Scanner, and the Orbital Scanner when the Odyssey DLC is active.
+[작동 방식]
+• 지붕 아래 건설: XML 패치로 위 스캐너 Def의 PlaceWorker_NotUnderRoof 항목만 제거합니다. 다른 PlaceWorker와 배치 검사는 보존합니다.
+• 지붕 아래 작동: Harmony 패치로 RoofUtility.IsAnyCellUnderRoof의 결과를 조정합니다. CompScanner 또는 CompOrbitalScanner가 있는 대상에만 지붕 판정을 무시하도록 하며, 스캐너가 아닌 건물이나 다른 지붕 검사에는 원래 결과를 유지합니다.
+• 다른 모드가 CompScanner를 상속해 추가한 스캐너도 해당 컴포넌트를 사용하는 경우 작동 패치 대상에 포함됩니다.
 
-<<<<<<< Updated upstream
-    Source code: https://github.com/RimWorldLilly/Roofed-Scanning</description>
-=======
-1칸짜리로 바뀌는건 아님.</description>
->>>>>>> Stashed changes
-    <modDependencies>
-        <li>
-            <packageId>brrainz.harmony</packageId>
-            <displayName>Harmony</displayName>
-            <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
-            <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
-        </li>
-    </modDependencies>
+[주의 및 의존성]
+• 스캐너는 원래 크기와 점유 공간을 유지합니다. 이 모드는 스캐너를 1칸 크기로 축소하지 않습니다.
+• 지붕 아래 배치·작동 제한만 변경하며, 다른 건물의 배치 검사나 무관한 지붕 검사에는 영향을 주지 않습니다.
+• Harmony가 필요합니다. 궤도 스캐너를 사용하려면 Odyssey DLC가 필요합니다.
+
+English
+Allows supported scanners to be built and operated under roofs in RimWorld 1.7. Placement and operation are handled separately. This mod does not change scanner size or footprint.
+
+[Supported scanners]
+• Long Range Mineral Scanner
+• Ground-Penetrating Scanner
+• Orbital Scanner (requires the Odyssey DLC)
+
+[How it works]
+• Roofed placement: an XML patch removes only PlaceWorker_NotUnderRoof from the supported scanner Defs. Other PlaceWorkers and placement checks are preserved.
+• Roofed operation: a Harmony patch changes RoofUtility.IsAnyCellUnderRoof only for Things with CompScanner or CompOrbitalScanner. Roof checks for unrelated buildings and systems retain their original result.
+• Modded scanners using CompScanner are included in the runtime operation check.
+
+The scanners keep their original size and occupied area; they are not reduced to one cell. Harmony is required. The Odyssey DLC is required for the Orbital Scanner.
+
+More details &amp; source code: https://github.com/RimWorldLilly/Roofed-Scanning#readme</description>
+  <modVersion IgnoreIfNoMatchingField="True">1.1.10</modVersion>
+  <modDependencies>
+    <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl><downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl></li>
+  </modDependencies>
 </ModMetaData>
