@@ -15,7 +15,11 @@
 
     Supports the Long Range Mineral Scanner, Ground-Penetrating Scanner, and the Orbital Scanner when the Odyssey DLC is active.
 
+<<<<<<< Updated upstream
     Source code: https://github.com/RimWorldLilly/Roofed-Scanning</description>
+=======
+1칸짜리로 바뀌는건 아님.</description>
+>>>>>>> Stashed changes
     <modDependencies>
         <li>
             <packageId>brrainz.harmony</packageId>
