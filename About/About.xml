@@ -1,8 +1,9 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
   <name>Roofed Scanning (1.7)</name>
   <author>TheElm</author>
   <url>https://github.com/RimWorldLilly/Roofed-Scanning</url>
+  <modIconPath>Lilly_64</modIconPath>
   <packageId>Kupie.IsJustDoingItLive.PlzDontHateMe.RoofedScanning</packageId>
   <supportedVersions><li>1.7</li></supportedVersions>
   <description>RimWorld 1.7에서 지원 스캐너를 지붕 아래에 건설하고 작동할 수 있게 합니다. 지붕 아래 배치와 실제 작동 검사를 각각 처리하며, 구조물의 크기나 점유 면적은 변경하지 않습니다.
@@ -38,7 +39,7 @@ Allows supported scanners to be built and operated under roofs in RimWorld 1.7. 
 The scanners keep their original size and occupied area; they are not reduced to one cell. Harmony is required. The Odyssey DLC is required for the Orbital Scanner.
 
 More details &amp; source code: https://github.com/RimWorldLilly/Roofed-Scanning#readme</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.1.10</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">1.1.11</modVersion>
   <modDependencies>
     <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl><downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl></li>
   </modDependencies>
